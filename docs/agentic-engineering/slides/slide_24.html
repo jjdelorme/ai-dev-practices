@@ -1,64 +1,134 @@
 <section>
-    <div class="slide-header">
-        <span class="slide-tracker">THE COGNITION</span>
-        <h2 class="slide-title">The Feynman Rule</h2>
-        <div class="slide-subtitle">Simple Explanation as the Ultimate Verification Gate</div>
-    </div>
-    <div class="slide-body">
-        <div class="flex-cols">
-            <div class="col" style="flex: 1.25;">
-                <ul class="custom-list">
-                    <li>
-                        <strong>The Inbound Spec Litmus Test:</strong> If you can't explain it simply, you can't prompt it cleanly.
-                        <span class="desc">Ambiguous or convoluted instructions cause model hallucination. Strip requirements down to first principles before delegating to AI.</span>
-                    </li>
-                    <li>
-                        <strong>The Outbound Ownership Gate:</strong> If you can't explain the generated code simply, you don't own it.
-                        <span class="desc">Never merge or push code that hides behind syntactic complexity. Syntactic generation is not semantic comprehension.</span>
-                    </li>
-                    <li>
-                        <strong>The First-Principles Sparring Partner:</strong> Use AI to practice the Feynman Technique.
-                        <span class="desc">Prompt the model to <em>"explain this legacy module to me like I'm a junior engineer,"</em> then explain your design back to uncover blind spots.</span>
-                    </li>
-                </ul>
-            </div>
-            <div class="col" style="flex: 0.75; display: flex; align-items: stretch; justify-content: center;">
-                <div class="info-panel highlight" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between;">
-                    <div style="display: flex; justify-content: center; margin-bottom: 10px;">
-                        <svg width="180" height="150" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" style="background: transparent;">
-                            <g transform="translate(100, 80)">
-                                <!-- Central Prism / Light Core -->
-                                <circle cx="0" cy="0" r="36" fill="var(--google-blue-light)" stroke="var(--google-blue)" stroke-width="3"/>
-                                <path d="M-15 -18 L15 -18 L0 15 Z" fill="var(--google-blue)"/>
-                                
-                                <!-- Incoming Complex Waves (Left) -->
-                                <path d="M-85 -30 Q-65 -45 -45 -15" stroke="var(--google-red)" stroke-width="3" fill="none" stroke-linecap="round"/>
-                                <path d="M-85 0 Q-65 15 -45 0" stroke="var(--google-yellow)" stroke-width="3" fill="none" stroke-linecap="round"/>
-                                <path d="M-85 30 Q-65 45 -45 15" stroke="var(--google-gray-medium)" stroke-width="3" fill="none" stroke-linecap="round"/>
-                                
-                                <!-- Outgoing Pure Simple Beams (Right) -->
-                                <line x1="45" y1="-15" x2="85" y2="-15" stroke="var(--google-green)" stroke-width="4" stroke-linecap="round"/>
-                                <line x1="45" y1="0" x2="85" y2="0" stroke="var(--google-blue)" stroke-width="4" stroke-linecap="round"/>
-                                <line x1="45" y1="15" x2="85" y2="15" stroke="var(--google-green)" stroke-width="4" stroke-linecap="round"/>
-                            </g>
-                        </svg>
+                <div class="slide-header">
+                    <span class="slide-tracker">THE COMMAND SPECTRUM</span>
+                    <h2 class="slide-title">Choosing the Right Agentic Workflow</h2>
+                    <div class="slide-subtitle">Tier 1: Single-Agent Control Loops &bull; Tier 2: Multi-Agent &amp; Custom Orchestration</div>
+                </div>
+                <div class="slide-body" style="gap: 14px;">
+                    <!-- Top Row: 4 Single-Agent Workflows (Route -> Clarify -> Plan -> Persist) -->
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; width: 100%;">
+                        <!-- Orchestrator -->
+                        <div class="info-panel highlight" style="padding: 14px 16px;">
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px;">
+                                <code style="font-family: 'Fira Code', monospace; font-size: 14.5px; font-weight: 600; color: var(--google-blue); background: var(--google-blue-light); padding: 3px 8px; border-radius: 6px;">Orchestrator</code>
+                                <span style="font-family: 'Outfit', sans-serif; font-size: 10px; font-weight: 600; color: var(--google-blue); text-transform: uppercase; letter-spacing: 0.6px;">Model Routing</span>
+                            </div>
+                            <div class="panel-title" style="margin-bottom: 5px; font-size: 14.5px;">1. Plan ↔ Execute Routing</div>
+                            <p style="font-size: 12.2px; color: var(--google-gray-dark); line-height: 1.4; margin: 0 0 7px 0;">
+                                Dynamically switches between a frontier planner and a fast execution model within a single session.
+                            </p>
+                            <p style="font-size: 11.2px; color: var(--google-gray-medium); line-height: 1.35; margin: auto 0 0 0;">
+                                <strong style="color: var(--google-gray-dark);">When to use:</strong> Everyday coding where you want frontier reasoning with lower quota and faster edits.
+                            </p>
+                        </div>
+
+                        <!-- /grill-me -->
+                        <div class="info-panel success" style="padding: 14px 16px;">
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px;">
+                                <code style="font-family: 'Fira Code', monospace; font-size: 15px; font-weight: 600; color: var(--google-green); background: var(--google-green-light); padding: 3px 8px; border-radius: 6px;">/grill-me</code>
+                                <span style="font-family: 'Outfit', sans-serif; font-size: 10px; font-weight: 600; color: var(--google-gray-medium); text-transform: uppercase; letter-spacing: 0.6px;">Single Agent</span>
+                            </div>
+                            <div class="panel-title" style="margin-bottom: 5px; font-size: 14.5px;">2. Design Interview</div>
+                            <p style="font-size: 12.2px; color: var(--google-gray-dark); line-height: 1.4; margin: 0 0 7px 0;">
+                                Interviews you one question at a time (with recommended defaults) to resolve requirements and trade-offs upfront.
+                            </p>
+                            <p style="font-size: 11.2px; color: var(--google-gray-medium); line-height: 1.35; margin: auto 0 0 0;">
+                                <strong style="color: var(--google-gray-dark);">When to use:</strong> Requirements are fuzzy and you want to surface edge cases interactively.
+                            </p>
+                        </div>
+
+                        <!-- /plan -->
+                        <div class="info-panel highlight" style="padding: 14px 16px;">
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px;">
+                                <code style="font-family: 'Fira Code', monospace; font-size: 15px; font-weight: 600; color: var(--google-blue); background: var(--google-blue-light); padding: 3px 8px; border-radius: 6px;">/plan</code>
+                                <span style="font-family: 'Outfit', sans-serif; font-size: 10px; font-weight: 600; color: var(--google-gray-medium); text-transform: uppercase; letter-spacing: 0.6px;">Single Agent</span>
+                            </div>
+                            <div class="panel-title" style="margin-bottom: 5px; font-size: 14.5px;">3. Spec-First Gate</div>
+                            <p style="font-size: 12.2px; color: var(--google-gray-dark); line-height: 1.4; margin: 0 0 7px 0;">
+                                Researches the codebase and drafts a structured implementation &amp; verification plan artifact before touching code.
+                            </p>
+                            <p style="font-size: 11.2px; color: var(--google-gray-medium); line-height: 1.35; margin: auto 0 0 0;">
+                                <strong style="color: var(--google-gray-dark);">When to use:</strong> You want human sign-off on the technical design before execution.
+                            </p>
+                        </div>
+
+                        <!-- /goal -->
+                        <div class="info-panel" style="padding: 14px 16px; border-top: 4px solid #202124;">
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px;">
+                                <code style="font-family: 'Fira Code', monospace; font-size: 15px; font-weight: 600; color: #ffffff; background: #202124; padding: 3px 8px; border-radius: 6px;">/goal</code>
+                                <span style="font-family: 'Outfit', sans-serif; font-size: 10px; font-weight: 600; color: var(--google-gray-medium); text-transform: uppercase; letter-spacing: 0.6px;">Agent Loop</span>
+                            </div>
+                            <div class="panel-title" style="margin-bottom: 5px; font-size: 14.5px;">4. Persistent Loop</div>
+                            <p style="font-size: 12.2px; color: var(--google-gray-dark); line-height: 1.4; margin: 0 0 7px 0;">
+                                Native “Ralph Loop” that intercepts premature completion and forces iteration until verification gates pass.
+                            </p>
+                            <p style="font-size: 11.2px; color: var(--google-gray-medium); line-height: 1.35; margin: auto 0 0 0;">
+                                <strong style="color: var(--google-gray-dark);">When to use:</strong> Grinding through test suites, coverage targets, or refactors until 100% green.
+                            </p>
+                        </div>
                     </div>
-                    <blockquote class="google-quote" style="margin: 0; padding: 14px 18px; border-left-color: var(--google-blue);">
-                        <p style="font-size: 16.5px !important; line-height: 1.45 !important; margin-bottom: 8px !important;">
-                            "If you can't explain it simply, you don't understand it well enough."
-                        </p>
-                        <cite style="font-size: 12px;">— Richard Feynman &bull; Physicist</cite>
-                    </blockquote>
-                    <div style="background: var(--google-blue-light); border-radius: 8px; padding: 10px 14px; margin-top: 12px; border: 1px solid rgba(26, 115, 232, 0.15);">
-                        <p style="font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600; color: var(--google-blue); margin: 0 0 2px 0;">
-                            The Comprehension Rule
-                        </p>
-                        <p style="font-size: 12px; color: var(--google-gray-dark); margin: 0; line-height: 1.4;">
-                            Complexity is easy; clarity is hard. When code generation is free, <strong>clear mental models</strong> become your scarcest asset.
-                        </p>
+
+                    <!-- Bottom Row: 4 Multi-Agent & Custom Orchestration Workflows -->
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; width: 100%;">
+                        <!-- /boost -->
+                        <div class="info-panel" style="padding: 14px 16px; border-top: 4px solid var(--google-yellow);">
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px;">
+                                <code style="font-family: 'Fira Code', monospace; font-size: 15px; font-weight: 600; color: #b06000; background: var(--google-yellow-light); padding: 3px 8px; border-radius: 6px;">/boost</code>
+                                <span style="font-family: 'Outfit', sans-serif; font-size: 10px; font-weight: 600; color: #b06000; text-transform: uppercase; letter-spacing: 0.6px;">2-Layer</span>
+                            </div>
+                            <div class="panel-title" style="margin-bottom: 5px; font-size: 14.5px;">5. Worker + Critic</div>
+                            <p style="font-size: 12.2px; color: var(--google-gray-dark); line-height: 1.4; margin: 0 0 7px 0;">
+                                Dispatches a worker subagent followed immediately by an adversarial reviewer that stress-tests and fixes the result.
+                            </p>
+                            <p style="font-size: 11.2px; color: var(--google-gray-medium); line-height: 1.35; margin: auto 0 0 0;">
+                                <strong style="color: var(--google-gray-dark);">When to use:</strong> Gnarly bugs, root-cause investigations, or tricky single-PR changes.
+                            </p>
+                        </div>
+
+                        <!-- /swarm -->
+                        <div class="info-panel success" style="padding: 14px 16px;">
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px;">
+                                <code style="font-family: 'Fira Code', monospace; font-size: 15px; font-weight: 600; color: var(--google-green); background: var(--google-green-light); padding: 3px 8px; border-radius: 6px;">/swarm</code>
+                                <span style="font-family: 'Outfit', sans-serif; font-size: 10px; font-weight: 600; color: var(--google-green); text-transform: uppercase; letter-spacing: 0.6px;">Parallel Team</span>
+                            </div>
+                            <div class="panel-title" style="margin-bottom: 5px; font-size: 14.5px;">6. Parallel Worktree Swarm</div>
+                            <p style="font-size: 12.2px; color: var(--google-gray-dark); line-height: 1.4; margin: 0 0 7px 0;">
+                                Spins up named workers in isolated Git worktrees plus verifiers collaborating on a shared live message board.
+                            </p>
+                            <p style="font-size: 11.2px; color: var(--google-gray-medium); line-height: 1.35; margin: auto 0 0 0;">
+                                <strong style="color: var(--google-gray-dark);">When to use:</strong> Parallel multi-file features, bug bashes, or tasks needing live peer review.
+                            </p>
+                        </div>
+
+                        <!-- /teamwork -->
+                        <div class="info-panel warning" style="padding: 14px 16px;">
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px;">
+                                <code style="font-family: 'Fira Code', monospace; font-size: 14.5px; font-weight: 600; color: var(--google-red); background: var(--google-red-light); padding: 3px 8px; border-radius: 6px;">/teamwork</code>
+                                <span style="font-family: 'Outfit', sans-serif; font-size: 10px; font-weight: 600; color: var(--google-red); text-transform: uppercase; letter-spacing: 0.6px;">Multi-Hour</span>
+                            </div>
+                            <div class="panel-title" style="margin-bottom: 5px; font-size: 14.5px;">7. Autonomous Squad</div>
+                            <p style="font-size: 12.2px; color: var(--google-gray-dark); line-height: 1.4; margin: 0 0 7px 0;">
+                                Runs a structured scoping interview to lock acceptance criteria, then launches a phased team with an independent auditor.
+                            </p>
+                            <p style="font-size: 11.2px; color: var(--google-gray-medium); line-height: 1.35; margin: auto 0 0 0;">
+                                <strong style="color: var(--google-gray-dark);">When to use:</strong> Large migrations, greenfield builds, or hours-long multi-component projects.
+                            </p>
+                        </div>
+
+                        <!-- /your-own-custom -->
+                        <div class="info-panel" style="padding: 14px 16px; border-top: 4px dashed var(--google-blue); background: linear-gradient(180deg, #ffffff 0%, var(--google-gray-bg) 100%);">
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px;">
+                                <code style="font-family: 'Fira Code', monospace; font-size: 13.5px; font-weight: 600; color: var(--google-blue); background: var(--google-blue-light); padding: 3px 8px; border-radius: 6px;">/custom</code>
+                                <span style="font-family: 'Outfit', sans-serif; font-size: 10px; font-weight: 600; color: var(--google-blue); text-transform: uppercase; letter-spacing: 0.6px;">Extensible</span>
+                            </div>
+                            <div class="panel-title" style="margin-bottom: 5px; font-size: 14.5px;">8. Custom Subagents</div>
+                            <p style="font-size: 12.2px; color: var(--google-gray-dark); line-height: 1.4; margin: 0 0 7px 0;">
+                                Define and orchestrate your own specialized subagents, skills, hooks, and slash commands tailored to your domain.
+                            </p>
+                            <p style="font-size: 11.2px; color: var(--google-gray-medium); line-height: 1.35; margin: auto 0 0 0;">
+                                <strong style="color: var(--google-gray-dark);">When to use:</strong> Codifying domain-specific pipelines, custom verification gates, or bespoke teams.
+                            </p>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </div>
-</section>
+            </section>
