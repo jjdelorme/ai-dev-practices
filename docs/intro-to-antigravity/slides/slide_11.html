@@ -1,0 +1,46 @@
+<section>
+    <div class="slide-header">
+        <span class="slide-tracker">EXTENSIBILITY</span>
+        <h2 class="slide-title">Skills (Tools)</h2>
+        <div class="slide-subtitle">On-demand playbooks and scripts loaded only when needed.</div>
+    </div>
+    <div class="slide-body">
+        <div class="flex-cols">
+            <div class="col">
+                <div class="info-panel highlight">
+                    <div class="panel-title">
+                        <span class="badge-icon blue">1</span>
+                        <code class="cmd-inline">GEMINI.md</code> vs. Skills
+                    </div>
+                    <ul class="custom-list">
+                        <li>
+                            <strong><code class="cmd-inline">GEMINI.md</code></strong>
+                            <span class="desc">Always loaded. Keep it small.</span>
+                        </li>
+                        <li>
+                            <strong>Skills (<code class="cmd-inline">SKILL.md</code>)</strong>
+                            <span class="desc">Loaded on-demand when a task matches. Can bundle scripts &amp; references.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col">
+                <div class="info-panel success">
+                    <div class="panel-title">
+                        <span class="badge-icon green">2</span>
+                        Using Skills in CLI
+                    </div>
+                    <div class="cmd-box" style="margin-top: 8px;">
+<span class="prompt-char">&gt;</span> /skills<br>
+<span class="comment"># Browse local &amp; global skills</span><br><br>
+<span class="prompt-char">&gt;</span> /skills reload<br>
+<span class="comment"># Reload after editing SKILL.md</span>
+                    </div>
+                    <p style="font-size: 15px; color: var(--google-gray-medium); margin-top: 14px;">
+                        Project skills live in <code class="cmd-inline">.agents/skills/</code>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

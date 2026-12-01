@@ -1,0 +1,38 @@
+<section>
+    <div class="slide-header">
+        <span class="slide-tracker">PROJECT MEMORY</span>
+        <h2 class="slide-title"><code class="cmd-inline">GEMINI.md</code> / <code class="cmd-inline">AGENTS.md</code></h2>
+        <div class="slide-subtitle">Always-on instructions loaded at the start of every session.</div>
+    </div>
+    <div class="slide-body">
+        <div class="flex-cols">
+            <div class="col" style="flex: 1.15;">
+                <ul class="custom-list">
+                    <li>
+                        <strong>What goes in it</strong>
+                        <span class="desc">Build, test, and lint commands. Repo rules and non-obvious gotchas.</span>
+                    </li>
+                    <li>
+                        <strong>Scope</strong>
+                        <span class="desc">Global (<code class="cmd-inline">~/.gemini/GEMINI.md</code>) or per-project (<code class="cmd-inline">./GEMINI.md</code>).</span>
+                    </li>
+                    <li>
+                        <strong>Keep it short</strong>
+                        <span class="desc">Every line is injected into every turn. Only put what always applies.</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="col" style="flex: 0.85;">
+                <div class="cmd-box">
+<span class="comment"># GEMINI.md</span><br>
+## Critical Rules<br>
+- Always fix linter errors (`npm run lint`).<br><br>
+## Commands<br>
+- **Build**: `npm run build`<br>
+- **Test**: `npm test -- --watch=false`<br>
+- **Serve**: `npm start`
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

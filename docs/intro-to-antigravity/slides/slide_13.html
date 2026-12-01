@@ -1,0 +1,35 @@
+<section>
+    <div class="slide-header">
+        <span class="slide-tracker">VERIFICATION</span>
+        <h2 class="slide-title">Browser</h2>
+        <div class="slide-subtitle">Let the agent see and test your running app in Chrome.</div>
+    </div>
+    <div class="slide-body">
+        <div class="flex-cols">
+            <div class="col" style="flex: 1.1;">
+                <ul class="custom-list">
+                    <li>
+                        <strong>Built-in Browser Subagent</strong>
+                        <span class="desc">Run <code class="cmd-inline">/browser &lt;task&gt;</code> to navigate, click, type, and inspect.</span>
+                    </li>
+                    <li>
+                        <strong>Real Feedback Loop</strong>
+                        <span class="desc">Checks rendered DOM, console errors, and visual layout—not just unit tests.</span>
+                    </li>
+                    <li>
+                        <strong>Close the Loop</strong>
+                        <span class="desc">Edit code &rarr; <code class="cmd-inline">/browser</code> verifies UI &rarr; fix if needed.</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="col" style="flex: 0.9; display: flex; align-items: center;">
+                <div class="cmd-box" style="width: 100%;">
+<span class="prompt-char">&gt;</span> /browser Open localhost:4200,<br>
+&nbsp;&nbsp;verify the quotes load, and<br>
+&nbsp;&nbsp;test the search filter.<br><br>
+<span class="comment"># Launches browser subagent</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

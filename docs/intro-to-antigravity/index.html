@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Introduction to Antigravity</title>
+    <meta name="description" content="A hands-on introduction to the Antigravity CLI (agy) and agentic harness.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <!-- Reveal.js styles -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/simple.min.css">
+    
+    <!-- Highlight.js for code highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/highlight/monokai.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Google-Style Slide Theme overrides */
+        :root {
+            --google-blue: #1a73e8;
+            --google-red: #ea4335;
+            --google-yellow: #fbbc05;
+            --google-green: #34a853;
+            --google-blue-light: #e8f0fe;
+            --google-red-light: #fce8e6;
+            --google-green-light: #e6f4ea;
+            --google-yellow-light: #fef7e0;
+            --google-gray-dark: #202124;
+            --google-gray-medium: #5f6368;
+            --google-gray-light: #f1f3f4;
+            --google-gray-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--google-gray-dark);
+            background-color: var(--google-gray-bg);
+        }
+
+        .reveal {
+            font-family: 'Roboto', sans-serif;
+            color: var(--google-gray-dark);
+        }
+
+        /* Persistent Google Header/Footer */
+        .global-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 55px;
+            background: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 45px;
+            box-sizing: border-box;
+            z-index: 1000;
+            border-top: 1px solid var(--google-gray-light);
+        }
+
+        .footer-text-left {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--google-gray-medium);
+            letter-spacing: 0.5px;
+        }
+
+        .footer-text-right {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--google-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-accent-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            display: flex;
+        }
+
+        .footer-accent-bar .segment {
+            flex: 1;
+            height: 100%;
+        }
+
+        .footer-accent-bar .segment.blue { background-color: var(--google-blue); }
+        .footer-accent-bar .segment.red { background-color: var(--google-red); }
+        .footer-accent-bar .segment.yellow { background-color: var(--google-yellow); }
+        .footer-accent-bar .segment.green { background-color: var(--google-green); }
+
+        .global-header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 45px;
+            box-sizing: border-box;
+            z-index: 1000;
+        }
+
+        .header-logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--google-gray-medium);
+            letter-spacing: 2px;
+        }
+
+        /* Widescreen 16:9 slide layout overrides */
+        .reveal .slides {
+            text-align: left;
+        }
+
+        .reveal .slides section {
+            top: 0 !important;
+            height: 100%;
+            width: 100%;
+            padding: 60px 45px 95px 45px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        /* Slide titles and trackers */
+        .slide-header {
+            margin-bottom: 25px;
+            border-bottom: none;
+        }
+
+        .slide-tracker {
+            font-family: 'Outfit', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--google-blue);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .slide-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 42px !important;
+            font-weight: 500 !important;
+            color: var(--google-gray-dark) !important;
+            margin: 0 !important;
+            line-height: 1.2 !important;
+            text-transform: none !important;
+            letter-spacing: -0.5px !important;
+        }
+
+        .slide-subtitle {
+            font-size: 20px;
+            color: var(--google-gray-medium);
+            margin-top: 6px;
+            line-height: 1.4;
+        }
+
+        .slide-body {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Lists */
+        .reveal ul.custom-list,
+        .reveal ul.custom-list ul {
+            list-style: none !important;
+            list-style-type: none !important;
+            margin: 0;
+            padding: 0;
+        }
+
+        ul.custom-list li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 20px;
+            font-size: 22px;
+            line-height: 1.45;
+            color: var(--google-gray-dark);
+        }
+
+        ul.custom-list li::before {
+            content: "•";
+            color: var(--google-blue);
+            font-size: 28px;
+            position: absolute;
+            left: 6px;
+            top: -4px;
+        }
+
+        ul.custom-list li strong {
+            font-weight: 600;
+            color: var(--google-gray-dark);
+        }
+
+        ul.custom-list li span.desc {
+            color: var(--google-gray-medium);
+            display: block;
+            font-size: 17px;
+            margin-top: 4px;
+        }
+
+        /* Column Splits */
+        .flex-cols {
+            display: flex;
+            gap: 30px;
+            width: 100%;
+            align-items: stretch;
+        }
+
+        .col {
+            flex: 1;
+        }
+
+        /* Panels & Cards */
+        .info-panel {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            border: 1px solid var(--google-gray-light);
+            height: 100%;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-panel.highlight { border-top: 4px solid var(--google-blue); }
+        .info-panel.success { border-top: 4px solid var(--google-green); }
+        .info-panel.warning { border-top: 4px solid var(--google-red); }
+        .info-panel.gold { border-top: 4px solid var(--google-yellow); }
+
+        .panel-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 21px;
+            font-weight: 600;
+            color: var(--google-gray-dark);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Circular Icon Badges */
+        .badge-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            margin-right: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .badge-icon.blue { background-color: var(--google-blue-light); color: var(--google-blue); }
+        .badge-icon.red { background-color: var(--google-red-light); color: var(--google-red); }
+        .badge-icon.green { background-color: var(--google-green-light); color: var(--google-green); }
+        .badge-icon.yellow { background-color: var(--google-yellow-light); color: #b06000; }
+        .badge-icon.gray { background-color: var(--google-gray-light); color: var(--google-gray-medium); }
+
+        /* Title Slide Custom Layout */
+        .title-slide-container {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .title-text-box {
+            flex: 1.3;
+            text-align: left;
+        }
+
+        .title-visual-box {
+            flex: 0.7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .google-color-stack {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .color-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .color-dot.blue { background-color: var(--google-blue); }
+        .color-dot.red { background-color: var(--google-red); }
+        .color-dot.yellow { background-color: var(--google-yellow); }
+        .color-dot.green { background-color: var(--google-green); }
+
+        /* Banner Text Callout */
+        .motto-banner {
+            background-color: var(--google-blue-light);
+            border-radius: 8px;
+            padding: 16px 24px;
+            margin-top: 24px;
+            text-align: center;
+            border: 1px solid rgba(26, 115, 232, 0.12);
+        }
+
+        .motto-text {
+            font-family: 'Outfit', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--google-blue);
+            margin: 0;
+        }
+
+        /* Bullet card styling */
+        .bullet-card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            width: 100%;
+        }
+
+        .bullet-card-grid.cols-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .bullet-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid var(--google-gray-light);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            box-sizing: border-box;
+        }
+
+        .bullet-card-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--google-gray-dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .bullet-card-desc {
+            font-size: 16px;
+            color: var(--google-gray-medium);
+            line-height: 1.5;
+        }
+
+        /* CLI Command & Keybinding Pills */
+        code.cmd-pill {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9em;
+            background: var(--google-gray-dark);
+            color: #ffffff;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        code.cmd-inline {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.88em;
+            background: var(--google-gray-light);
+            color: var(--google-blue);
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+
+        .cmd-box {
+            font-family: 'Fira Code', monospace;
+            font-size: 16px;
+            background: var(--google-gray-dark);
+            color: #e8eaed;
+            padding: 18px 22px;
+            border-radius: 10px;
+            line-height: 1.65;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .cmd-box .prompt-char {
+            color: var(--google-green);
+            user-select: none;
+        }
+
+        .cmd-box .comment {
+            color: #9aa0a6;
+        }
+
+        kbd.key-pill {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.88em;
+            background: #ffffff;
+            color: var(--google-gray-dark);
+            border: 1px solid #dadce0;
+            border-bottom-width: 3px;
+            padding: 2px 9px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        /* Keep Reveal.js controls and slide number above the persistent footer */
+        .reveal .controls {
+            bottom: 60px !important;
+            right: 70px !important;
+            z-index: 1001 !important;
+        }
+
+        .reveal .slide-number {
+            bottom: 66px !important;
+            right: 20px !important;
+            z-index: 1001 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="reveal">
+        <!-- Persistent branded footer bar across all slides -->
+        <div class="global-footer">
+            <span class="footer-text-left">Introduction to Antigravity</span>
+            <span class="footer-text-right">Jason De Lorme — ai-dev-practices</span>
+            <div class="footer-accent-bar">
+                <div class="segment blue"></div>
+                <div class="segment red"></div>
+                <div class="segment yellow"></div>
+                <div class="segment green"></div>
+            </div>
+        </div>
+        
+        <!-- Persistent branded header bar -->
+        <div class="global-header">
+            <span class="header-logo">INTRODUCTION TO ANTIGRAVITY</span>
+        </div>
+
+        <div class="slides">
+            <div style="display: flex; align-items: center; justify-content: center; height: 100%; font-family: 'Outfit', sans-serif; color: var(--google-gray-medium);">
+                <h3>Loading Presentation Slides...</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reveal.js & Plugins scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/highlight/highlight.min.js"></script>
+    
+    <script>
+        const totalSlides = 14;
+
+        async function loadAndInitializeSlides() {
+            const slidesContainer = document.querySelector('.slides');
+            const slidePromises = [];
+
+            for (let i = 1; i <= totalSlides; i++) {
+                slidePromises.push(
+                    fetch(`slides/slide_${i}.html`)
+                        .then(res => {
+                            if (!res.ok) throw new Error(`Slide ${i} could not be loaded`);
+                            return res.text();
+                        })
+                );
+            }
+
+            try {
+                const slideContents = await Promise.all(slidePromises);
+                slidesContainer.innerHTML = '';
+                slideContents.forEach(html => {
+                    slidesContainer.insertAdjacentHTML('beforeend', html);
+                });
+                initializeReveal();
+            } catch (error) {
+                console.error("Error loading modular slides:", error);
+                slidesContainer.innerHTML = `
+                    <section>
+                        <div style="text-align: center; padding: 40px; font-family: 'Outfit', sans-serif;">
+                            <h2 style="color: var(--google-red);">Loading Error</h2>
+                            <p style="color: var(--google-gray-dark); margin-top: 15px;">Failed to load slides. Serve via HTTP (e.g. python3 -m http.server 8000 --directory docs).</p>
+                        </div>
+                    </section>
+                `;
+                initializeReveal();
+            }
+        }
+
+        function initializeReveal() {
+            Reveal.initialize({
+                width: 1280,
+                height: 720,
+                margin: 0.04,
+                minScale: 0.2,
+                maxScale: 2.0,
+                center: false,
+                hash: true,
+                slideNumber: 'c/t',
+                transition: 'fade',
+                plugins: [ RevealHighlight ]
+            });
+        }
+
+        loadAndInitializeSlides();
+    </script>
+</body>
+</html>
