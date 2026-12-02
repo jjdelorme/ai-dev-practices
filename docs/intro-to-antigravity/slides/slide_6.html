@@ -1,39 +1,39 @@
 <section>
     <div class="slide-header">
-        <span class="slide-tracker">REVIEWABLE OUTPUTS</span>
-        <h2 class="slide-title">Artifacts</h2>
-        <div class="slide-subtitle">Structured deliverables separate from chat noise.</div>
+        <span class="slide-tracker">PLANNING</span>
+        <h2 class="slide-title"><code class="cmd-inline">/plan</code> Mode</h2>
+        <div class="slide-subtitle">Explore, clarify, and design before modifying a single file.</div>
     </div>
     <div class="slide-body">
         <div class="flex-cols">
             <div class="col" style="flex: 1.1;">
                 <ul class="custom-list">
                     <li>
-                        <strong>Review</strong>
-                        <span class="desc">Run <code class="cmd-inline">/artifact</code> or press <kbd class="key-pill">Ctrl</kbd> + <kbd class="key-pill">R</kbd>.</span>
+                        <strong>Read-Only Discovery</strong>
+                        <span class="desc">Inspects files and dependencies without side effects.</span>
                     </li>
                     <li>
-                        <strong>Edit in <code class="cmd-inline">$EDITOR</code></strong>
-                        <span class="desc">Press <kbd class="key-pill">Ctrl</kbd> + <kbd class="key-pill">G</kbd> to open your prompt in your editor.</span>
+                        <strong>Clarifying Questions</strong>
+                        <span class="desc">Surfaces trade-offs and edge cases before coding begins.</span>
                     </li>
                     <li>
-                        <strong>Comment</strong>
-                        <span class="desc">Leave inline comments on an artifact to request changes before approving.</span>
+                        <strong>Drafts a Plan Artifact</strong>
+                        <span class="desc">Writes a structured <code class="cmd-inline">implementation_plan.md</code> for review.</span>
                     </li>
                 </ul>
             </div>
-            <div class="col" style="flex: 0.9;">
-                <div class="info-panel highlight">
+            <div class="col" style="flex: 0.9; display: flex; align-items: center;">
+                <div class="info-panel highlight" style="width: 100%;">
                     <div class="panel-title">
                         <span class="badge-icon blue">P</span>
-                        Plan Before Coding
+                        Triggering Plan Mode
                     </div>
                     <div class="cmd-box" style="font-size: 15px; margin-bottom: 16px;">
 <span class="prompt-char">&gt;</span> /plan &lt;task&gt;<br>
-<span class="comment"># Drafts an Implementation Plan artifact</span>
+<span class="comment"># Or bare /plan for discovery</span>
                     </div>
                     <p style="font-size: 15px; color: var(--google-gray-medium); line-height: 1.5; margin: 0;">
-                        Or <kbd class="key-pill">Shift</kbd> + <kbd class="key-pill">Tab</kbd>: <code class="cmd-inline">default &rarr; accept-edits &rarr; auto &rarr; plan</code>
+                        Mode shortcut: <kbd class="key-pill">Shift</kbd> + <kbd class="key-pill">Tab</kbd> &rarr; <code class="cmd-inline">plan</code>
                     </p>
                 </div>
             </div>

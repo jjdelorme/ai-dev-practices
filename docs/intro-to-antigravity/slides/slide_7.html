@@ -1,40 +1,40 @@
 <section>
     <div class="slide-header">
-        <span class="slide-tracker">MODELS</span>
-        <h2 class="slide-title">Big, Small &amp; 3P Models</h2>
-        <div class="slide-subtitle">Switch models anytime with <code class="cmd-inline">/model</code> or <code class="cmd-inline">agy models</code>.</div>
+        <span class="slide-tracker">REVIEWABLE OUTPUTS</span>
+        <h2 class="slide-title">Artifacts</h2>
+        <div class="slide-subtitle">Structured deliverables separate from chat noise.</div>
     </div>
     <div class="slide-body">
-        <div class="bullet-card-grid">
-            <div class="bullet-card" style="border-top: 4px solid var(--google-green);">
-                <div class="bullet-card-title">
-                    <span class="badge-icon green">S</span>
-                    Small / Fast
-                </div>
-                <div class="bullet-card-desc">
-                    <strong>Gemini Flash, Gemini 4 Hydrogen</strong><br><br>
-                    Low latency, low cost. Great for quick edits, lookups, and simple tasks.
-                </div>
+        <div class="flex-cols">
+            <div class="col" style="flex: 1.1;">
+                <ul class="custom-list">
+                    <li>
+                        <strong>Review</strong>
+                        <span class="desc">Run <code class="cmd-inline">/artifact</code> or press <kbd class="key-pill">Ctrl</kbd> + <kbd class="key-pill">R</kbd>.</span>
+                    </li>
+                    <li>
+                        <strong>Edit in <code class="cmd-inline">$EDITOR</code></strong>
+                        <span class="desc">Press <kbd class="key-pill">Ctrl</kbd> + <kbd class="key-pill">G</kbd> to open your prompt in your editor.</span>
+                    </li>
+                    <li>
+                        <strong>Comment</strong>
+                        <span class="desc">Leave inline comments on an artifact to request changes before approving.</span>
+                    </li>
+                </ul>
             </div>
-            <div class="bullet-card" style="border-top: 4px solid var(--google-blue);">
-                <div class="bullet-card-title">
-                    <span class="badge-icon blue">B</span>
-                    Big / Frontier
-                </div>
-                <div class="bullet-card-desc">
-                    <strong>Gemini 4 Argon, Carbon, Neon</strong><br><br>
-                    Deep reasoning and architecture. Use for complex debugging and planning.
-                </div>
-            </div>
-            <div class="bullet-card" style="border-top: 4px solid var(--google-yellow);">
-                <div class="bullet-card-title">
-                    <span class="badge-icon yellow">3P</span>
-                    Third-Party (3P)
-                </div>
-                <div class="bullet-card-desc">
-                    <strong>Claude Sonnet / Opus</strong><br>
-                    <strong>OpenAI (Coming Soon)</strong><br><br>
-                    First-class support inside the same harness, tools, and memory.
+            <div class="col" style="flex: 0.9;">
+                <div class="info-panel highlight">
+                    <div class="panel-title">
+                        <span class="badge-icon blue">P</span>
+                        Plan Before Coding
+                    </div>
+                    <div class="cmd-box" style="font-size: 15px; margin-bottom: 16px;">
+<span class="prompt-char">&gt;</span> /plan &lt;task&gt;<br>
+<span class="comment"># Drafts an Implementation Plan artifact</span>
+                    </div>
+                    <p style="font-size: 15px; color: var(--google-gray-medium); line-height: 1.5; margin: 0;">
+                        Or <kbd class="key-pill">Shift</kbd> + <kbd class="key-pill">Tab</kbd>: <code class="cmd-inline">default &rarr; accept-edits &rarr; auto &rarr; plan</code>
+                    </p>
                 </div>
             </div>
         </div>

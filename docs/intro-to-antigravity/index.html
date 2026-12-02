@@ -434,6 +434,63 @@
             right: 20px !important;
             z-index: 1001 !important;
         }
+
+        /* Bottom-left demo prompt copy buttons */
+        #demo-copy-bar {
+            position: absolute;
+            bottom: 64px;
+            left: 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 1002;
+        }
+
+        .demo-copy-btn {
+            font-family: 'Fira Code', monospace;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--google-blue);
+            background: #ffffff;
+            border: 1.5px solid var(--google-blue);
+            border-radius: 999px;
+            padding: 4px 11px;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            transition: all 0.15s ease;
+            user-select: none;
+        }
+
+        .demo-copy-btn:hover {
+            background: var(--google-blue-light);
+            transform: translateY(-1px);
+        }
+
+        .demo-copy-btn.used {
+            color: var(--google-gray-medium);
+            background: var(--google-gray-light);
+            border-color: #dadce0;
+            box-shadow: none;
+            opacity: 0.72;
+        }
+
+        .demo-copy-toast {
+            font-family: 'Outfit', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--google-green);
+            background: var(--google-green-light);
+            border: 1px solid rgba(52, 168, 83, 0.25);
+            border-radius: 999px;
+            padding: 4px 10px;
+            opacity: 0;
+            transition: opacity 0.15s ease;
+            pointer-events: none;
+        }
+
+        .demo-copy-toast.visible {
+            opacity: 1;
+        }
     </style>
 </head>
 <body>
@@ -456,6 +513,9 @@
             <span class="header-logo">INTRODUCTION TO ANTIGRAVITY</span>
         </div>
 
+        <!-- Bottom-left demo prompt copy bar -->
+        <div id="demo-copy-bar" aria-label="Demo prompt copy buttons"></div>
+
         <div class="slides">
             <div style="display: flex; align-items: center; justify-content: center; height: 100%; font-family: 'Outfit', sans-serif; color: var(--google-gray-medium);">
                 <h3>Loading Presentation Slides...</h3>
@@ -468,7 +528,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/highlight/highlight.min.js"></script>
     
     <script>
-        const totalSlides = 14;
+        const totalSlides = 15;
 
         async function loadAndInitializeSlides() {
             const slidesContainer = document.querySelector('.slides');
@@ -505,6 +565,99 @@
             }
         }
 
+        // Demo prompts per slide (0-indexed Reveal slide index), matching DEMO_SCRIPT.md
+        const demoPrompts = {
+            0: ['agy'],
+            1: ['What does this app do? Keep it to 3 bullet points.'],
+            2: [
+                'agy -c',
+                '/fork',
+                'What version of python should we use?',
+                '/resume'
+            ],
+            3: [
+                '/btw What port does ng serve use in this project?',
+                '/clear'
+            ],
+            4: ['What are the lint and test rules for this repo?'],
+            5: ['/plan Add a simple text filter input above the quotes list so users can filter quotes by text or author.'],
+            6: [
+                '/artifact',
+                'Hide the filter input when showing a single random quote.'
+            ],
+            7: ['/model'],
+            8: ['/effort high'],
+            9: [
+                '/model',
+                'Implement the plan and run npm run lint.',
+                'Also make sure the filter resets when clicking Get All Quotes.',
+                '/settings'
+            ],
+            10: ['/diff'],
+            11: ['/browser Open http://localhost:4200, verify the 3 quotes render, and type "Quote 2" into the filter input to confirm it filters down to 1 quote.'],
+            12: ['/skills'],
+            13: [
+                'Always run npm test -- --watch=false --browsers=ChromeHeadless after modifying app.component.ts',
+                '/learn'
+            ],
+            14: ['/mcp']
+        };
+
+        const usedPromptKeys = new Set();
+
+        async function copyPromptText(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(text);
+                return;
+            }
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+        }
+
+        function renderDemoCopyBar(slideIndex) {
+            const bar = document.getElementById('demo-copy-bar');
+            if (!bar) return;
+            bar.innerHTML = '';
+
+            const prompts = demoPrompts[slideIndex] || [];
+            if (!prompts.length) return;
+
+            const toast = document.createElement('span');
+            toast.className = 'demo-copy-toast';
+            toast.textContent = 'Copied!';
+
+            prompts.forEach((promptText, idx) => {
+                const key = `${slideIndex}:${idx}`;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'demo-copy-btn' + (usedPromptKeys.has(key) ? ' used' : '');
+                btn.textContent = String(idx + 1);
+                btn.title = promptText;
+                btn.addEventListener('click', async (e) => {
+                    e.stopPropagation();
+                    try {
+                        await copyPromptText(promptText);
+                        usedPromptKeys.add(key);
+                        btn.classList.add('used');
+                        toast.classList.add('visible');
+                        clearTimeout(bar._toastTimer);
+                        bar._toastTimer = setTimeout(() => toast.classList.remove('visible'), 1200);
+                    } catch (err) {
+                        console.error('Clipboard copy failed:', err);
+                    }
+                });
+                bar.appendChild(btn);
+            });
+
+            bar.appendChild(toast);
+        }
+
         function initializeReveal() {
             Reveal.initialize({
                 width: 1280,
@@ -518,6 +671,9 @@
                 transition: 'fade',
                 plugins: [ RevealHighlight ]
             });
+
+            Reveal.on('ready', (event) => renderDemoCopyBar(event.indexh));
+            Reveal.on('slidechanged', (event) => renderDemoCopyBar(event.indexh));
         }
 
         loadAndInitializeSlides();

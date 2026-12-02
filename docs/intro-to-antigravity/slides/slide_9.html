@@ -1,38 +1,33 @@
 <section>
     <div class="slide-header">
         <span class="slide-tracker">MODELS</span>
-        <h2 class="slide-title">Orchestrator</h2>
-        <div class="slide-subtitle">Pairs a frontier planner with a fast executor behind one prompt.</div>
+        <h2 class="slide-title">Thinking Levels</h2>
+        <div class="slide-subtitle">Control how hard the model thinks before it acts.</div>
     </div>
     <div class="slide-body">
         <div class="flex-cols">
             <div class="col" style="flex: 1.15;">
                 <ul class="custom-list">
                     <li>
-                        <strong>Planner + Executor</strong>
-                        <span class="desc">Uses a <strong>larger</strong> model for planning &amp; architecture, and a <strong>smaller</strong> model for routine edits &amp; test runs.</span>
+                        <strong>Set in session</strong>
+                        <span class="desc">Run <code class="cmd-inline">/effort [level]</code> or start with <code class="cmd-inline">agy --effort high</code>.</span>
                     </li>
                     <li>
-                        <strong>Self-Correcting Loop</strong>
-                        <span class="desc">If the smaller model hits friction, it hands back to the larger model to inspect state and repair the plan.</span>
+                        <strong>The Spectrum</strong>
+                        <span class="desc"><code class="cmd-inline">low</code> &rarr; <code class="cmd-inline">medium</code> &rarr; <code class="cmd-inline">high</code> &rarr; <code class="cmd-inline">xhigh</code> / <code class="cmd-inline">max</code> (model-dependent).</span>
                     </li>
                     <li>
-                        <strong>Why use it</strong>
-                        <span class="desc">Frontier judgment where it matters, fast token-efficient execution everywhere else—without manual model switching.</span>
+                        <strong>Rule of Thumb</strong>
+                        <span class="desc">Low for typos and boilerplate. High for multi-file bugs and design.</span>
                     </li>
                 </ul>
             </div>
             <div class="col" style="flex: 0.85; display: flex; align-items: center;">
-                <div class="info-panel highlight" style="width: 100%; text-align: center;">
-                    <div class="panel-title" style="justify-content: center;">
-                        <span class="badge-icon blue">O</span>
-                        Model Pairing <span style="font-weight: 400; font-size: 14px; color: var(--google-gray-medium); margin-left: 6px;">(for example)</span>
-                    </div>
-                    <p style="font-size: 17px; color: var(--google-gray-dark); margin: 12px 0; line-height: 1.7;">
-                        <strong>Gemini 4 Neon</strong> <span style="color: var(--google-gray-medium);">(Planner)</span><br>
-                        &#8645;<br>
-                        <strong>Gemini 4 Hydrogen</strong> <span style="color: var(--google-gray-medium);">(Executor)</span>
-                    </p>
+                <div class="cmd-box" style="width: 100%;">
+<span class="prompt-char">&gt;</span> /effort low<br>
+<span class="comment"># Fast response, minimal reasoning</span><br><br>
+<span class="prompt-char">&gt;</span> /effort high<br>
+<span class="comment"># Deeper planning &amp; edge-case checks</span>
                 </div>
             </div>
         </div>

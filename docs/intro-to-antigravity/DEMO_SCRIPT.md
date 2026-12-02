@@ -53,22 +53,27 @@
 
 ---
 
-## Slide 6: Artifacts (`/plan`, `/artifact`, `Ctrl+R`, `Ctrl+G`, Commenting)
-- **Action 1 (`/plan`):** Draft an implementation plan artifact without editing code yet:
+## Slide 6: `/plan` Mode
+- **Action:** Draft an implementation plan artifact without editing code yet:
   ```
   /plan Add a simple text filter input above the quotes list so users can filter quotes by text or author.
   ```
-- **Action 2 (`/artifact` or `Ctrl+R`):** Open the Artifact Review panel:
-  ```
-  /artifact
-  ```
-- **Action 3 (Comment & iterate):** Add an inline comment on the plan (e.g., *"Hide the filter input when showing a single random quote"*) and send the feedback back to the model so it revises the plan.
-- **Optional (`Ctrl+G`):** Press `Ctrl+G` in the prompt box to show opening a longer prompt in `$EDITOR`.
-- **Talking point:** Plans live as reviewable **Artifacts** on disk, separate from chat scrollback—you can comment and iterate on the design before a single line of code is edited.
+- **Talking point:** `/plan` explores the codebase read-only, clarifies requirements if needed, and drafts a structured `implementation_plan.md` artifact before a single line of code is edited.
 
 ---
 
-## Slide 7: Models — Big, Small & 3P
+## Slide 7: Artifacts (`/artifact`, `Ctrl+R`, `Ctrl+G`, Commenting)
+- **Action 1 (`/artifact` or `Ctrl+R`):** Open the Artifact Review panel:
+  ```
+  /artifact
+  ```
+- **Action 2 (Comment & iterate):** Add an inline comment on the plan (e.g., *"Hide the filter input when showing a single random quote"*) and send the feedback back to the model so it revises the plan.
+- **Optional (`Ctrl+G`):** Press `Ctrl+G` in the prompt box to show opening a longer prompt in `$EDITOR`.
+- **Talking point:** Plans live as reviewable **Artifacts** on disk, separate from chat scrollback—you can comment and iterate on the design before approving implementation.
+
+---
+
+## Slide 8: Models — Big, Small & 3P
 - **Action:** Run:
   ```
   /model
@@ -81,7 +86,7 @@
 
 ---
 
-## Slide 8: Thinking Levels
+## Slide 9: Thinking Levels
 - **Action:** Run:
   ```
   /effort high
@@ -91,21 +96,21 @@
 
 ---
 
-## Slide 9: Orchestrator (`Implement`, `/settings`, Queued Messages & Steering)
+## Slide 10: Orchestrator (`Implement`, Queued Messages & Steering, `/settings`)
 - **Action 1 (Switch to Orchestrator):** Open `/model` and select `Orchestrator` (`gemini-pro-orchestrator`).
 - **Action 2 (Implement):** Tell `agy` to execute the approved plan:
   > `Implement the plan and run npm run lint.`
-- **Action 3 (`/settings` while it's building):** Since editing, linting, and building takes a moment, open `/settings` (alias `/config`) mid-run:
+- **Action 3 (Steer / Queue mid-build):** While `Orchestrator` is still working on the build/tests, send a follow-up detail to show **Queued Messages** vs. steering live:
+  > `Also make sure the filter resets when clicking Get All Quotes.`
+- **Action 4 (`/settings` while it's building):** Open `/settings` (alias `/config`) mid-run:
   1. Show **Tool Permissions** (`always-proceed`).
   2. Show **Queued Messages** (queue until the current turn finishes vs. direct/immediate send to steer mid-turn).
   Press `Esc` to close `/settings`.
-- **Action 4 (Steer / Queue mid-build):** While `Orchestrator` is still working on the build/tests, send a follow-up detail to show **Queued Messages** vs. steering live:
-  > `Also make sure the filter resets when clicking Get All Quotes.`
 - **Talking point:** Instead of manually switching between a larger planner and a smaller executor, `Orchestrator` pairs both behind one prompt—routing routine edits and lint/test runs to the smaller model, and handing back to the larger model if it hits friction. Meanwhile, `/settings` and queued messages let you steer or queue follow-ups without waiting for the build to finish.
 
 ---
 
-## Slide 10: Diff
+## Slide 11: Diff
 - **Action:** Once implementation finishes, run:
   ```
   /diff
@@ -114,7 +119,7 @@
 
 ---
 
-## Slide 11: Browser
+## Slide 12: Browser
 - **Action:** Make sure `npm start` is running in `../quotes-web` (`http://localhost:4200`), then run:
   ```
   /browser Open http://localhost:4200, verify the 3 quotes render, and type "Quote 2" into the filter input to confirm it filters down to 1 quote.
@@ -123,7 +128,7 @@
 
 ---
 
-## Slide 12: Skills (Tools)
+## Slide 13: Skills (Tools)
 - **Action:** Run:
   ```
   /skills
@@ -132,7 +137,7 @@
 
 ---
 
-## Slide 13: Learn
+## Slide 14: Learn
 - **Action 1 (Give a correction/preference as a normal turn):**
   ```
   Always run npm test -- --watch=false --browsers=ChromeHeadless after modifying app.component.ts
@@ -145,7 +150,7 @@
 
 ---
 
-## Slide 14: MCP (Model Context Protocol)
+## Slide 15: MCP (Model Context Protocol)
 - **Action:** Run:
   ```
   /mcp
