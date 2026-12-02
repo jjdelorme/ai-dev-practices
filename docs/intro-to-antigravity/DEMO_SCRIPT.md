@@ -151,12 +151,14 @@
 ---
 
 ## Slide 15: MCP (Model Context Protocol)
-- **Action:** Run:
+- **Action 1 (`/mcp`):** Run:
   ```
   /mcp
   ```
   *(or `agy mcp list` in a shell)*
-- **Talking point:** MCP is the standard plug-in layer for external tools and data sources (GitHub, Dataplex, Playwright, docs, internal APIs). Toggle servers on/off right here.
+- **Action 2 (Use an MCP server):** Ask `agy` to query live docs via `google-developer-knowledge`:
+  > `Use the google-developer-knowledge MCP to find out how to deploy this app to Cloud Run with IAP enabled.`
+- **Talking point:** MCP is the standard plug-in layer for external tools and data sources (GitHub, Cloud docs, Playwright, internal APIs). Toggle servers on/off right here, then use them naturally in your prompt.
 - **Wrap-up:** Now that you know the `agy` harness basics, the next deck—**Agentic Engineering**—covers how to get the most out of it.
 
 ---
