@@ -20,45 +20,29 @@
 ---
 
 ## Slide 2: What is a "Harness"? (`agent = model + harness`)
-- **Action:** Ask a simple read-only question in `agy`:
+- **(1) Action:** Ask a simple read-only question in `agy`:
   > `What does this app do? Keep it to 3 bullet points.`
 - **Talking point:** `agent = model + harness`. You can drive this same harness from the **CLI (`agy`)**, the **Antigravity App**, or **IDE Extensions**—today we're using the CLI. Notice it doesn't guess: the harness gives the model tools to read `src/app/app.component.ts` and `quote-service.ts`, then returns a grounded answer.
 
 ---
 
-## Slide 3: Conversations — Session Control (`/resume`, `/fork`, `/clear`)
-- **Action 1 (`/resume`):**
-  1. Exit `agy` (`Ctrl+D` twice or `/exit`).
-  2. Re-enter with:
-     ```bash
-     agy -c
-     ```
-     *(Or launch `agy` and type `/resume` to show the session picker.)*
-  - **Talking point:** Your conversation state is saved. `agy -c` jumps straight back into the last session.
-- **Action 2 (`/fork`):**
-  - Type `/fork` (or `/branch`) inside `agy`.
-  - **Talking point:** Think of `/fork` like `git branch` for your context window—clone the thread to try an experiment without risking your main conversation.
-
----
-
-## Slide 4: Conversations — In-Flight Control (`/settings`, `/btw`, `Ctrl+O`, `/clear`)
-- **Action 1 (`Ctrl+O`):**
-  - Press `Ctrl+O` to expand the tool trajectory from Slide 2. Press `Ctrl+O` again to collapse it.
-  - **Talking point:** `Ctrl+O` lets you inspect the exact files read and commands run—verify grounding.
-- **Action 2 (`/settings` — Tool Permissions & Queued Messages):**
-  - Run `/settings` (alias `/config`):
-    1. Show **Tool Permissions** and set it to `always-proceed` (so the demo runs smoothly without prompting on every file read/edit).
-    2. Highlight **Queued Messages** (queued until the current turn finishes vs. sent immediately to steer/interrupt).
-  - Press `Esc` to close `/settings`.
-  - **Talking point:** Setting **Tool Permissions** and **Queued Messages** early controls how autonomous the harness is—and explains why `/btw` exists: queued messages join the main thread, while `/btw` stays out of it.
-- **Action 3 (`/btw`):**
-  - Type:
-    ```
-    /btw What port does ng serve use in this project?
-    ```
-  - **Talking point:** Unlike a queued message, `/btw` answers a quick side question in the background without adding noise to the main conversation history.
-- **Action 4 (`/clear`):**
-  - Type `/clear` to reset context cleanly before we move on.
+## Slide 3 & Slide 4: Conversations — Session & In-Flight Control
+- **(2) Exit:** Press `Ctrl+D` (twice) to exit `agy`.
+- **(3) Continue (`agy -c`):** Re-launch right back into the same session:
+  ```bash
+  agy -c
+  ```
+- **(4) Inspect Trajectory (`Ctrl+O`):** Press `Ctrl+O` to expand and see the exact files it read to come up with the 3 bullets (press `Ctrl+O` again to collapse).
+- **(5) Branch (`/fork`):** Run `/fork` to start a new "branch" and ask something off-topic:
+  > `What version of python should we use?`
+  *(Inappropriate since this is an Angular/TypeScript app—so let's abandon this branch!)*
+- **(6) Return (`/resume`):** Run `/resume <original-id>` (or `/resume` and pick the original thread) to jump back to the clean thread without the Python detour.
+- **(7) Side Question (`/btw`):** Ask which port the app runs on without cluttering the context window:
+  ```
+  /btw What port does ng serve use in this project?
+  ```
+  Press `Enter` or `Esc` to dismiss.
+- **(8) Reset (`/clear`):** Run `/clear` to start a fresh conversation before moving on.
 
 ---
 
@@ -107,11 +91,17 @@
 
 ---
 
-## Slide 9: Orchestrator
+## Slide 9: Orchestrator (`Implement`, `/settings`, Queued Messages & Steering)
 - **Action 1 (Switch to Orchestrator):** Open `/model` and select `Orchestrator` (`gemini-pro-orchestrator`).
 - **Action 2 (Implement):** Tell `agy` to execute the approved plan:
   > `Implement the plan and run npm run lint.`
-- **Talking point:** Instead of manually switching between a larger planner and a smaller executor, `Orchestrator` pairs both behind one prompt—routing routine edits and lint/test runs to the smaller model, and handing back to the larger model if it hits friction.
+- **Action 3 (`/settings` while it's building):** Since editing, linting, and building takes a moment, open `/settings` (alias `/config`) mid-run:
+  1. Show **Tool Permissions** (`always-proceed`).
+  2. Show **Queued Messages** (queue until the current turn finishes vs. direct/immediate send to steer mid-turn).
+  Press `Esc` to close `/settings`.
+- **Action 4 (Steer / Queue mid-build):** While `Orchestrator` is still working on the build/tests, send a follow-up detail to show **Queued Messages** vs. steering live:
+  > `Also make sure the filter resets when clicking Get All Quotes.`
+- **Talking point:** Instead of manually switching between a larger planner and a smaller executor, `Orchestrator` pairs both behind one prompt—routing routine edits and lint/test runs to the smaller model, and handing back to the larger model if it hits friction. Meanwhile, `/settings` and queued messages let you steer or queue follow-ups without waiting for the build to finish.
 
 ---
 
@@ -124,7 +114,16 @@
 
 ---
 
-## Slide 11: Skills (Tools)
+## Slide 11: Browser
+- **Action:** Make sure `npm start` is running in `../quotes-web` (`http://localhost:4200`), then run:
+  ```
+  /browser Open http://localhost:4200, verify the 3 quotes render, and type "Quote 2" into the filter input to confirm it filters down to 1 quote.
+  ```
+- **Talking point:** `/browser` delegates to the browser subagent to verify the real rendered UI in Chrome—closing the loop beyond unit tests.
+
+---
+
+## Slide 12: Skills (Tools)
 - **Action:** Run:
   ```
   /skills
@@ -133,7 +132,7 @@
 
 ---
 
-## Slide 12: Learn
+## Slide 13: Learn
 - **Action 1 (Give a correction/preference as a normal turn):**
   ```
   Always run npm test -- --watch=false --browsers=ChromeHeadless after modifying app.component.ts
@@ -143,15 +142,6 @@
   /learn
   ```
 - **Talking point:** Instead of repeating the same instruction across sessions, `/learn` mines your recent correction from the conversation and turns it into a reviewable rule or skill proposal. (You can decline or approve the edit.)
-
----
-
-## Slide 13: Browser
-- **Action:** Make sure `npm start` is running in `../quotes-web` (`http://localhost:4200`), then run:
-  ```
-  /browser Open http://localhost:4200, verify the 3 quotes render, and type "Quote 2" into the filter input to confirm it filters down to 1 quote.
-  ```
-- **Talking point:** `/browser` delegates to the browser subagent to verify the real rendered UI in Chrome—closing the loop beyond unit tests.
 
 ---
 
